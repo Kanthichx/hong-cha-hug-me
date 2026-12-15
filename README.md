@@ -45,7 +45,7 @@
 | เอกสาร | ไฟล์ใน repo | ฉบับหรือสถานะ |
 |---|---|---|
 | แบบเสนอโครงงาน | [docs/srs/proposal.pdf](docs/srs/proposal.pdf) | SE02 · 26 ต.ค. 2569 (สำเนาสาธารณะ ตัดภาคผนวกประวัติส่วนตัวออก) |
-| SRS และ RTM | `docs/srs/` | ยังไม่มี จะจัดทำ SRS 1.0 ก่อนครั้งที่ 3 (มีรายการความต้องการและตาราง BR-FR-NFR เบื้องต้นในแบบเสนอโครงงาน หัวข้อ 3.2–3.5) |
+| SRS และ RTM | [DOCX](docs/srs/SRS-T12.docx) · [PDF](docs/srs/SRS-T12.pdf) | ฉบับ 1.1 รวมผล CP1 และ RTM · tag `srs-v1.1` |
 | เอกสารออกแบบ | `docs/design/` | ยังไม่มี อยู่ระหว่างออกแบบ UX/UI |
 | V&V Profile | [docs/vv/00-vv-profile.md](docs/vv/00-vv-profile.md) | ข้อมูล ณ 30 พ.ย. 2569 |
 | วิเคราะห์กรณีศึกษา (กิจกรรมครั้งที่ 1) | [docs/vv/01-case-analysis.pdf](docs/vv/01-case-analysis.pdf) | ส่งแล้ว |
