@@ -7,7 +7,7 @@
 - เอกสารที่ตรวจ: [SRS-T13.pdf ฉบับ 1.0](https://github.com/Oscro5017/ERP-Final-Project/blob/srs-v1.0/docs/srs/SRS-T13.pdf) ของ Baan Phak Sod Farm ERP (tag `srs-v1.0`)
 - ขอบเขต: ข้อกำหนด FR, BRL, DR, UI, NFR, RTM และภาคผนวก ข
 - วันที่ตรวจ: 8 ธันวาคม 2569 ในคาบ ENGSE601 ครั้งที่ 3 เวลาเตรียมและเวลารวมผลยังไม่มีข้อมูลยืนยัน
-- Issue ที่ส่งให้ทีมเจ้าของ: ทีม T13 นำผลจาก T12 ไปเปิดเป็นรายการ [ชุด ก #7–#21](https://github.com/Oscro5017/ERP-Final-Project/issues?q=is%3Aissue+T12-%E0%B8%81) และ [ชุด ข #22–#31](https://github.com/Oscro5017/ERP-Final-Project/issues?q=is%3Aissue+T12-%E0%B8%82) ลิงก์ Issue รวมที่ทีม T12 ส่งครั้งแรกยังต้องยืนยัน
+- Issue ที่ส่งให้ทีมเจ้าของ: ทีม T13 นำผลจาก T12 ไปเปิดเป็นรายการ [ชุด ก #7–#21](https://github.com/Oscro5017/ERP-Final-Project/issues?q=is%3Aissue+T12-%E0%B8%81) และ [ชุด ข #22–#31](https://github.com/Oscro5017/ERP-Final-Project/issues?q=is%3Aissue+T12-%E0%B8%82) ดู [Issue รวมย้อนหลังของ T12 #41](https://github.com/Oscro5017/ERP-Final-Project/issues/41) ซึ่งอ้างครบทั้ง 25 ข้อ
 
 ## 2. ผู้ร่วมตรวจและบทบาท
 
