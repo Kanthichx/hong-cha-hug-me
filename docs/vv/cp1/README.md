@@ -9,7 +9,7 @@
 | SRS | [DOCX](../../srs/SRS-T12.docx) และ [PDF](../../srs/SRS-T12.pdf) ฉบับ 1.1 · tag `srs-v1.1` |
 
 - Issue ที่ได้รับ: [T11 ส่งผลตรวจใน Issue #1](https://github.com/Kanthichx/hong-cha-hug-me/issues/1)
-- Issue ที่ส่งให้ T13: มีหลักฐานรายการย่อยที่ T13 เปิดตามผลตรวจของ T12 ใน [repo บ้านผักสดฟาร์ม](https://github.com/Oscro5017/ERP-Final-Project/issues?q=is%3Aissue+%22T12%22) ลิงก์ Issue รวมที่ส่งครั้งแรกยังต้องยืนยัน
+- Issue ที่ส่งให้ T13: [Issue รวมย้อนหลัง #41](https://github.com/Oscro5017/ERP-Final-Project/issues/41) สรุปผลตรวจของ T12 ครบ 25 ข้อ พร้อมอ้างอิง Issue รายข้อ #7–#31
 
 ## 2. ผู้รับผิดชอบรายส่วน
 
