@@ -56,7 +56,7 @@
 ## 5. การทำงานร่วมกันและการแจ้งข้อบกพร่อง
 
 - branch หลัก: `main`
-- วิธีรวมโค้ด: ทำงานใน branch แยกชื่อ `feature/<ชื่อฟีเจอร์>` เปิด pull request ให้อีกคนรีวิวก่อน merge
-- CI ที่รันทุก pull request: ยังไม่มี
+- ทุก Sprint ให้ทำงานใน branch แยกแล้วเปิด pull request เข้า `main` ให้เพื่อนร่วมทีมอย่างน้อย 1 คนตรวจและกด **Approve** ก่อน merge ถ้ามีการแก้ตามความเห็น ให้ผู้รีวิวตรวจซ้ำในจุดที่แก้
+- ต้องผ่าน GitHub Actions งาน `lint` ก่อน merge งานนี้รัน ESLint และตรวจ OpenAPI เทียบกับ RTM รันบนเครื่องได้ด้วย `npm ci`, `npm run lint` และ `npm run check:openapi`
 - แจ้งข้อบกพร่อง: เปิด issue ติดป้าย `type:defect` กับป้ายความรุนแรงหนึ่งป้าย `severity:critical`, `severity:major` หรือ `severity:minor`
 - รุ่นของเอกสาร: ใช้ git tag เช่น `srs-v1.0`, `srs-v1.1`
