@@ -1,0 +1,3883 @@
+openapi: 3.1.0
+info:
+  title: Hong Cha Hug Me API
+  version: 1.0.0
+  description: สัญญา API เป้าหมายของทีม T12 ตาม SRS 1.1 ข้อมูลทดสอบเท่านั้น เงิน API ใช้สตางค์และเวลาใช้ ISO 8601 ที่ระบุ offset; หน้าจอแสดงบาทและเวลาไทย
+servers:
+  - url: /api/v1
+    description: ผ่าน HTTPS gateway; internal paths ปิดจากอินเทอร์เน็ต
+paths:
+  /places:
+    get:
+      operationId: listPlaces
+      summary: ข้อมูลแผนที่ สถานที่ และกิจกรรม
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-01.01
+        - FR-01.02
+        - FR-01.03
+        - FR-01.04
+        - FR-01.05
+        - FR-10.03
+        - UI-01
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Place"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: lang
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - th
+              - en
+              - zh
+  /places/{placeId}:
+    get:
+      operationId: getPlace
+      summary: รายละเอียดและระยะทางของสถานที่
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-01.02
+        - FR-01.03
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Place"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: placeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: lang
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - th
+              - en
+              - zh
+  /teas:
+    get:
+      operationId: listTeas
+      summary: แสดงรายการชาที่เปิดให้ดู
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-02.01
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Tea"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: lang
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - th
+              - en
+              - zh
+  /teas/{teaId}:
+    get:
+      operationId: getTea
+      summary: รายละเอียดชารวมการเปิดจาก QR
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-02.02
+        - FR-02.03
+        - FR-02.05
+        - FR-02.06
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Tea"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: teaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: lang
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - th
+              - en
+              - zh
+  /admin/teas/{teaId}/qr:
+    get:
+      operationId: downloadTeaQr
+      summary: สร้าง QR สำหรับพิมพ์
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-02.04
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: string
+                format: uri
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: teaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+  /reviews:
+    get:
+      operationId: listReviews
+      summary: รีวิวที่แสดงและคะแนนเฉลี่ย
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-03.01
+        - FR-03.02
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Reviews"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: targetId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+    post:
+      operationId: createReview
+      summary: ส่งรีวิวพร้อมคะแนน
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-03.03
+        - FR-03.04
+        - FR-03.05
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "201":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Review"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Review"
+  /quiz:
+    get:
+      operationId: getQuiz
+      summary: อ่านคำถามแบบทดสอบชา
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-04.01
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/QuizQuestion"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: lang
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - th
+              - en
+              - zh
+  /quiz/results:
+    post:
+      operationId: scoreQuiz
+      summary: ให้คะแนนและเรียงชา
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-04.02
+        - FR-04.03
+        - FR-04.04
+        - FR-04.05
+        - FR-04.06
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/QuizResult"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      description: ผู้ใช้ทั่วไปทำได้ ถ้ามีตัวตนสมาชิกที่ตรวจสอบแล้วให้บันทึกความชอบ ผูกกับโจทย์และน้ำหนักที่ทีมอนุมัติ
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuizInput"
+  /recommendations:
+    get:
+      operationId: listRecommendations
+      summary: รายการแนะนำตามบริบท
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-05.01
+        - FR-05.02
+        - FR-05.03
+        - FR-05.04
+        - FR-05.05
+        - FR-05.06
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      description: ใช้ตัวตนสมาชิกที่ยืนยันแล้วกับ personal ผู้ใช้ทั่วไปและสมาชิกใหม่เห็นสินค้าขายดี
+      parameters:
+        - name: type
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - personal
+              - paired
+              - bestseller
+        - name: productId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+  /members:
+    post:
+      operationId: registerMember
+      summary: สมัครสมาชิก
+      tags:
+        - Identity
+      x-requirements:
+        - FR-06.01
+        - FR-06.02
+        - FR-06.03
+        - FR-06.10
+        - DR-04
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "201":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ack"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Registration"
+  /sessions:
+    post:
+      operationId: createSession
+      summary: เข้าสู่ระบบ
+      tags:
+        - Identity
+      x-requirements:
+        - FR-06.04
+        - FR-06.05
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Login"
+  /me:
+    get:
+      operationId: getProfile
+      summary: ดูข้อมูลบัญชีตัวเอง
+      tags:
+        - Identity
+      x-requirements:
+        - FR-06.06
+        - FR-06.08
+        - NFR-06
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    patch:
+      operationId: updateProfile
+      summary: แก้บัญชีและความยินยอม
+      tags:
+        - Identity
+      x-requirements:
+        - FR-06.06
+        - FR-06.07
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Profile"
+  /password-reset-requests:
+    post:
+      operationId: requestPasswordReset
+      summary: ขอส่งลิงก์ตั้งรหัสผ่านใหม่
+      tags:
+        - Identity
+      x-requirements:
+        - FR-06.11
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "202":
+          description: รับเข้าดำเนินการ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ack"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Email"
+  /password-resets:
+    post:
+      operationId: resetPassword
+      summary: ตั้งรหัสผ่านจากลิงก์
+      tags:
+        - Identity
+      x-requirements:
+        - FR-06.11
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ack"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResetPassword"
+  /products:
+    get:
+      operationId: listProducts
+      summary: ดูและค้นหาสินค้า
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-07.01
+        - FR-07.02
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 120
+        - name: lang
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - th
+              - en
+              - zh
+  /products/{productId}:
+    get:
+      operationId: getProduct
+      summary: รายละเอียดสินค้าตามรหัส
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-07.01
+      x-roles:
+        - visitor
+        - member
+        - admin
+      security: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+  /cart:
+    get:
+      operationId: getCart
+      summary: คำนวณสรุปยอดและค่าจัดส่ง
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-07.03
+        - FR-07.05
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cart"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /cart/items:
+    post:
+      operationId: addCartItem
+      summary: เพิ่มสินค้าเมื่อตรวจสต๊อกแล้ว
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-07.03
+        - FR-07.04
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cart"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CartLine"
+  /orders:
+    post:
+      operationId: createOrder
+      summary: ยืนยันคำสั่งซื้อและตัดสต๊อก
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-07.06
+        - FR-07.10
+        - FR-11.03
+        - FR-11.06
+        - NFR-07
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "201":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      description: ตรวจราคาและจำนวนฝั่งเซิร์ฟเวอร์ สินค้าไม่พอส่ง 409 พร้อมรหัส STOCK_INSUFFICIENT การสร้างและตัดสต๊อกใช้ธุรกรรมเดียว
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderInput"
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: ใช้คีย์เดิมเมื่อส่งคำขอเดิมอีกครั้ง
+    get:
+      operationId: listOrders
+      summary: ประวัติคำสั่งซื้อของสมาชิก
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-07.08
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /orders/{orderId}:
+    get:
+      operationId: getOrder
+      summary: สถานะและข้อมูลจัดส่ง
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-07.08
+        - FR-07.09
+        - FR-06.08
+      x-roles:
+        - member
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      description: สมาชิกอ่านเฉพาะรายการของตน ผู้ดูแลอ่านได้เท่าที่หน้าที่อนุญาต
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+  /orders/{orderId}/cancel:
+    post:
+      operationId: cancelOrder
+      summary: ยกเลิกคำสั่งซื้อที่รอชำระ
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-07.11
+        - FR-11.04
+        - FR-14.03
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Cancel"
+  /orders/{orderId}/payment-methods:
+    get:
+      operationId: getPaymentModes
+      summary: แสดงเฉพาะช่องทางที่เปิด
+      tags:
+        - Payment
+      x-requirements:
+        - FR-07.07
+        - FR-13.07
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PaymentMode"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+  /orders/{orderId}/transfer-qr:
+    get:
+      operationId: getTransferQr
+      summary: ขอ QR โอนเงินตามยอดคำสั่งซื้อ
+      tags:
+        - Payment
+      x-requirements:
+        - FR-08.01
+        - FR-13.03
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transfer"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+  /orders/{orderId}/slips:
+    post:
+      operationId: attachSlip
+      summary: แนบสลิปและเริ่ม OCR
+      tags:
+        - Payment
+      x-requirements:
+        - FR-08.01
+        - FR-08.02
+        - FR-08.03
+        - FR-08.04
+        - FR-08.05
+        - FR-08.06
+        - FR-08.07
+        - FR-08.08
+        - FR-08.09
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "202":
+          description: รับเข้าดำเนินการ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SlipResult"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: ไฟล์เกินขนาด (FILE_TOO_LARGE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "415":
+          description: ชนิดไฟล์ไม่รองรับ (UNSUPPORTED_MEDIA)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/SlipUpload"
+  /orders/{orderId}/slips/{slipId}:
+    get:
+      operationId: getSlipResult
+      summary: ติดตามผลตรวจสลิป
+      tags:
+        - Payment
+      x-requirements:
+        - FR-08.07
+        - FR-08.08
+        - FR-06.08
+      x-roles:
+        - member
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SlipResult"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      description: สมาชิกอ่านเฉพาะรายการของตน ผู้ดูแลอ่านได้เท่าที่หน้าที่อนุญาต
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: slipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+  /orders/{orderId}/slips/{slipId}/image:
+    get:
+      operationId: readSlipImage
+      summary: อ่านภาพสลิปส่วนตัวตามสิทธิ์
+      tags:
+        - Payment
+      x-requirements:
+        - FR-08.02
+        - NFR-06
+      x-roles:
+        - member
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            image/png:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      description: สมาชิกอ่านเฉพาะรายการของตน ผู้ดูแลอ่านได้เท่าที่หน้าที่อนุญาต
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: slipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+  /orders/{orderId}/charges:
+    post:
+      operationId: createCharge
+      summary: เริ่มชำระเงินผ่าน Omise Test Mode
+      tags:
+        - Payment
+      x-requirements:
+        - FR-09.01
+        - FR-09.02
+        - FR-13.06
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "201":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Charge"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChargeInput"
+  /orders/{orderId}/charges/{chargeId}:
+    get:
+      operationId: readCharge
+      summary: ดูผล Charge และตรวจสถานะเมื่อผลยังไม่ถึง
+      tags:
+        - Payment
+      x-requirements:
+        - FR-09.03
+        - FR-09.04
+        - FR-09.05
+      x-roles:
+        - member
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Charge"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: chargeId
+          in: path
+          required: true
+          schema:
+            type: string
+  /webhooks/omise:
+    post:
+      operationId: receiveOmiseEvent
+      summary: รับผลแจ้งกลับจาก Omise
+      tags:
+        - Payment
+      x-requirements:
+        - FR-09.03
+        - FR-09.04
+        - FR-09.05
+        - FR-09.06
+      x-roles:
+        - omise
+      security: []
+      responses:
+        "202":
+          description: รับเข้าดำเนินการ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ack"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      description: ยืนยันผลจาก Omise API และผูกกับ Charge และคำสั่งซื้อที่บันทึกไว้ก่อนเปลี่ยนผล รองรับเหตุการณ์ซ้ำ
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OmiseEvent"
+  /admin/content/{contentId}:
+    put:
+      operationId: saveContent
+      summary: บันทึกเนื้อหาและช่วงเผยแพร่
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-10.01
+        - FR-10.02
+        - FR-10.03
+        - FR-10.04
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LocalizedContent"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: contentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LocalizedContent"
+  /admin/reviews/{reviewId}:
+    patch:
+      operationId: moderateReview
+      summary: เปลี่ยนการแสดงรีวิว
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-10.05
+        - FR-06.09
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ack"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Visibility"
+  /admin/teas/{teaId}/visibility:
+    patch:
+      operationId: setTeaVisibility
+      summary: เปิดหรือปิดการแสดงชา
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-10.08
+        - FR-02.06
+        - FR-04.03
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ack"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: teaId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Visibility"
+  /admin/reports/sales:
+    get:
+      operationId: getSales
+      summary: ดูยอดขายและคะแนนรีวิว
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-10.06
+        - FR-10.07
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sales"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+  /admin/products/{productId}:
+    put:
+      operationId: saveInventory
+      summary: บันทึกสินค้า ราคา และสต๊อก
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-11.01
+        - FR-11.02
+        - FR-11.03
+        - FR-11.04
+        - FR-11.05
+        - FR-11.06
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryInput"
+  /admin/orders:
+    get:
+      operationId: listAdminOrders
+      summary: ดูคำสั่งซื้อและกรองสถานะ
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-12.01
+        - FR-12.02
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - pending_payment
+              - pending_slip_review
+              - paid
+              - shipped
+              - cancelled
+  /admin/slips/{slipId}/decision:
+    post:
+      operationId: decideSlip
+      summary: ผู้ดูแลพิจารณาสลิป
+      tags:
+        - Payment
+      x-requirements:
+        - FR-12.02
+        - FR-12.03
+        - FR-12.04
+        - FR-14.04
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SlipResult"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: slipId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SlipDecision"
+  /admin/orders/{orderId}/reconciliation:
+    post:
+      operationId: markReconciled
+      summary: บันทึกกระทบยอดเงินเข้า
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-12.06
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ack"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Reconciliation"
+  /admin/orders/{orderId}/shipment:
+    post:
+      operationId: recordShipment
+      summary: บันทึกจัดส่งหลังตรวจเงินเข้า
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-12.05
+        - FR-12.06
+        - FR-12.07
+        - FR-14.02
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Shipment"
+  /admin/orders/{orderId}/cancel:
+    post:
+      operationId: adminCancelOrder
+      summary: ผู้ดูแลยกเลิกตามสถานะที่อนุญาต
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-12.08
+        - FR-14.03
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Cancel"
+  /admin/shipping-rate:
+    put:
+      operationId: saveShippingRate
+      summary: เปลี่ยนค่าจัดส่งของคำสั่งซื้อใหม่
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-12.09
+        - FR-07.05
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShippingRate"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShippingRate"
+  /admin/payment-settings:
+    get:
+      operationId: getPaymentSettings
+      summary: ดูช่องทางและสถานะการตั้งค่า
+      tags:
+        - Payment
+      x-requirements:
+        - FR-13.01
+        - FR-13.05
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentSettings"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      operationId: savePaymentSettings
+      summary: บันทึกช่องทางและค่า Test Mode
+      tags:
+        - Payment
+      x-requirements:
+        - FR-13.01
+        - FR-13.02
+        - FR-13.03
+        - FR-13.04
+        - FR-13.05
+        - FR-13.06
+        - FR-13.07
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentSettings"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      description: ห้ามปิดช่องทางสุดท้าย ห้ามเปิด Omise หากไม่ได้ตั้งค่า ผลตอบกลับไม่มี secret key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SettingsInput"
+  /admin/newsletters:
+    post:
+      operationId: queueNewsletter
+      summary: ส่งข่าวสารเฉพาะผู้ที่เลือกรับ
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-14.05
+        - FR-14.06
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "202":
+          description: รับเข้าดำเนินการ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ack"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsletterInput"
+  /admin/email-delivery:
+    get:
+      operationId: listDeliveryLog
+      summary: ดูผลส่งอีเมลของผู้ดูแล
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-14.07
+      x-roles:
+        - admin
+      security:
+        - userBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DeliveryLog"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /internal/identity/members/{memberId}:
+    get:
+      operationId: readIdentityProjection
+      summary: อ่านตัวตนและความยินยอมเท่าที่จำเป็น
+      tags:
+        - Identity
+      x-requirements:
+        - FR-06.08
+        - FR-06.09
+        - FR-14.05
+        - NFR-05
+      x-roles:
+        - service
+      security:
+        - serviceBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IdentityProjection"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: memberId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+  /internal/orders/{orderId}/payment-context:
+    get:
+      operationId: readPaymentContext
+      summary: อ่านยอด สถานะ และเจ้าของคำสั่งซื้อ
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-08.01
+        - FR-08.05
+        - FR-09.02
+        - FR-06.08
+      x-roles:
+        - service
+      security:
+        - serviceBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentContext"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+  /internal/payment-results:
+    post:
+      operationId: applyPaymentResult
+      summary: รับผลที่ Payment ยืนยันและประมวลผลครั้งเดียว
+      tags:
+        - Commerce
+      x-requirements:
+        - FR-08.06
+        - FR-08.07
+        - FR-09.04
+        - FR-09.06
+        - FR-14.01
+      x-roles:
+        - service
+      security:
+        - serviceBearer: []
+      responses:
+        "200":
+          description: สำเร็จ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ack"
+        "400":
+          description: ข้อมูลไม่ถูกต้อง (VALIDATION_ERROR)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: ต้องยืนยันตัวตน (UNAUTHENTICATED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: ไม่อนุญาตหรือไม่ใช่เจ้าของทรัพยากร (FORBIDDEN)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: ไม่พบหรือไม่เปิดแสดง (NOT_FOUND)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: ทรัพยากรหรือสถานะขัดกัน (CONFLICT)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          description: คำขอมากเกินขีดจำกัด (RATE_LIMITED)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: บริการที่เกี่ยวข้องไม่พร้อม (DEPENDENCY_UNAVAILABLE)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      description: Commerce เป็นเจ้าของสถานะและสต๊อก ใช้ eventId กันการซ้ำ กรณีหลังยกเลิกหรืออยู่ระหว่างตรวจสลิปแยกกระทบยอดตาม TBD-11
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentEvent"
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            requestId:
+              type: string
+          additionalProperties: false
+      additionalProperties: false
+    Ack:
+      type: object
+      required:
+        - ok
+      properties:
+        ok:
+          type: boolean
+      additionalProperties: false
+    Place:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        imageUrl:
+          type: string
+          format: uri
+        distanceKm:
+          type: number
+          minimum: 0
+      additionalProperties: false
+    Tea:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        origin:
+          type: string
+        traits:
+          type: string
+        brew:
+          type: string
+      additionalProperties: false
+    Review:
+      type: object
+      required:
+        - targetId
+        - rating
+      properties:
+        targetId:
+          type: string
+          format: uuid
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        text:
+          type: string
+          maxLength: 2000
+      additionalProperties: false
+    Reviews:
+      type: object
+      required:
+        - items
+        - average
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Review"
+        average:
+          type: number
+          minimum: 0
+          maximum: 5
+        clips:
+          type: array
+          items:
+            type: string
+            format: uri
+      additionalProperties: false
+    QuizQuestion:
+      type: object
+      required:
+        - id
+        - prompt
+        - options
+      properties:
+        id:
+          type: string
+          format: uuid
+        prompt:
+          type: string
+        options:
+          type: array
+          items:
+            type: object
+            required:
+              - id
+              - label
+            properties:
+              id:
+                type: string
+                format: uuid
+              label:
+                type: string
+            additionalProperties: false
+      additionalProperties: false
+    QuizInput:
+      type: object
+      required:
+        - answers
+      properties:
+        answers:
+          type: array
+          items:
+            type: object
+            required:
+              - questionId
+              - optionId
+            properties:
+              questionId:
+                type: string
+                format: uuid
+              optionId:
+                type: string
+                format: uuid
+            additionalProperties: false
+      additionalProperties: false
+    QuizResult:
+      type: object
+      required:
+        - teaId
+        - score
+      properties:
+        teaId:
+          type: string
+          format: uuid
+        score:
+          type: number
+      additionalProperties: false
+    Product:
+      type: object
+      required:
+        - id
+        - name
+        - priceBaht
+        - inStock
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        priceBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+        inStock:
+          type: boolean
+        imageUrl:
+          type: string
+          format: uri
+      additionalProperties: false
+    Profile:
+      type: object
+      required:
+        - fullName
+        - newsletter
+      properties:
+        fullName:
+          type: string
+        shippingAddress:
+          type: string
+        phone:
+          type: string
+        newsletter:
+          type: boolean
+      additionalProperties: false
+    Registration:
+      type: object
+      required:
+        - fullName
+        - email
+        - password
+        - privacyAccepted
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+          writeOnly: true
+        privacyAccepted:
+          const: true
+      additionalProperties: false
+    Login:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      additionalProperties: false
+    Session:
+      type: object
+      required:
+        - accessToken
+        - role
+      properties:
+        accessToken:
+          type: string
+        role:
+          type: string
+          enum:
+            - member
+            - admin
+      additionalProperties: false
+    Email:
+      type: object
+      required:
+        - email
+      properties:
+        email:
+          type: string
+          format: email
+      additionalProperties: false
+    ResetPassword:
+      type: object
+      required:
+        - token
+        - password
+      properties:
+        token:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          minLength: 8
+          writeOnly: true
+      additionalProperties: false
+    CartLine:
+      type: object
+      required:
+        - productId
+        - quantity
+      properties:
+        productId:
+          type: string
+          format: uuid
+        quantity:
+          type: integer
+          minimum: 1
+      additionalProperties: false
+    Cart:
+      type: object
+      required:
+        - items
+        - subtotalBaht
+        - shippingBaht
+        - totalBaht
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/CartLine"
+        subtotalBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+        shippingBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+        totalBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+      additionalProperties: false
+    OrderInput:
+      type: object
+      required:
+        - shippingAddressId
+      properties:
+        shippingAddressId:
+          type: string
+          format: uuid
+      additionalProperties: false
+    Order:
+      type: object
+      required:
+        - id
+        - status
+        - totalBaht
+        - createdAt
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+            - pending_payment
+            - pending_slip_review
+            - paid
+            - shipped
+            - cancelled
+        totalBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+        createdAt:
+          type: string
+          format: date-time
+        carrier:
+          type: string
+        tracking:
+          type: string
+      additionalProperties: false
+    Cancel:
+      type: object
+      required:
+        - reason
+      properties:
+        reason:
+          type: string
+          maxLength: 300
+      additionalProperties: false
+    PaymentMode:
+      type: string
+      enum:
+        - transfer
+        - omise
+    Transfer:
+      type: object
+      required:
+        - amountBaht
+        - qrPayload
+      properties:
+        amountBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+        qrPayload:
+          type: string
+      additionalProperties: false
+    SlipUpload:
+      type: object
+      required:
+        - slip
+      properties:
+        slip:
+          type: string
+          format: binary
+          description: JPG หรือ PNG ไม่เกินขนาดที่ตั้งไว้ ค่าเริ่มต้น 5 MB
+      additionalProperties: false
+    SlipResult:
+      type: object
+      required:
+        - slipId
+        - status
+      properties:
+        slipId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+            - processing
+            - accepted
+            - manual_review
+            - rejected
+      additionalProperties: false
+    ChargeInput:
+      type: object
+      required:
+        - method
+      properties:
+        method:
+          type: string
+          enum:
+            - card
+            - promptpay
+        cardToken:
+          type: string
+          writeOnly: true
+      additionalProperties: false
+      if:
+        properties:
+          method:
+            const: card
+      then:
+        required:
+          - cardToken
+    Charge:
+      type: object
+      required:
+        - chargeId
+        - status
+      properties:
+        chargeId:
+          type: string
+        status:
+          type: string
+          enum:
+            - pending
+            - successful
+            - failed
+        authorizeUrl:
+          type: string
+          format: uri
+        qrImageUrl:
+          type: string
+          format: uri
+      additionalProperties: false
+    OmiseEvent:
+      type: object
+      required:
+        - id
+        - key
+        - data
+      properties:
+        id:
+          type: string
+        key:
+          type: string
+        data:
+          type: object
+          required:
+            - id
+          properties:
+            id:
+              type: string
+      additionalProperties: false
+    LocalizedContent:
+      type: object
+      required:
+        - kind
+        - text
+      properties:
+        kind:
+          type: string
+          enum:
+            - shop
+            - place
+            - activity
+            - tea
+            - news
+            - promotion
+            - clip
+        text:
+          type: object
+          required:
+            - th
+            - en
+            - zh
+          properties:
+            th:
+              type: string
+            en:
+              type: string
+            zh:
+              type: string
+          additionalProperties: false
+        startsAt:
+          type: string
+          format: date-time
+        endsAt:
+          type: string
+          format: date-time
+        visible:
+          type: boolean
+      additionalProperties: false
+    Visibility:
+      type: object
+      required:
+        - visible
+      properties:
+        visible:
+          type: boolean
+      additionalProperties: false
+    Sales:
+      type: object
+      required:
+        - orders
+        - totalBaht
+      properties:
+        orders:
+          type: integer
+          minimum: 0
+        totalBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+        averageRating:
+          type: number
+          minimum: 0
+          maximum: 5
+      additionalProperties: false
+    InventoryInput:
+      type: object
+      required:
+        - name
+        - priceBaht
+        - quantity
+      properties:
+        name:
+          type: string
+        priceBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+        quantity:
+          type: integer
+          minimum: 0
+        imageUrl:
+          type: string
+          format: uri
+      additionalProperties: false
+    SlipDecision:
+      type: object
+      required:
+        - decision
+      properties:
+        decision:
+          type: string
+          enum:
+            - accept
+            - reject
+        reason:
+          type: string
+          maxLength: 500
+      additionalProperties: false
+      if:
+        properties:
+          decision:
+            const: reject
+      then:
+        required:
+          - reason
+    Reconciliation:
+      type: object
+      required:
+        - confirmed
+      properties:
+        confirmed:
+          const: true
+      additionalProperties: false
+    Shipment:
+      type: object
+      required:
+        - carrier
+        - tracking
+      properties:
+        carrier:
+          type: string
+        tracking:
+          type: string
+      additionalProperties: false
+    ShippingRate:
+      type: object
+      required:
+        - amountBaht
+      properties:
+        amountBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+      additionalProperties: false
+    PaymentSettings:
+      type: object
+      required:
+        - transferEnabled
+        - omiseEnabled
+      properties:
+        transferEnabled:
+          type: boolean
+        omiseEnabled:
+          type: boolean
+        mode:
+          type: string
+          enum:
+            - test
+            - live
+        omiseConfigured:
+          type: boolean
+      additionalProperties: false
+    SettingsInput:
+      type: object
+      required:
+        - transferEnabled
+        - omiseEnabled
+      properties:
+        transferEnabled:
+          type: boolean
+        omiseEnabled:
+          type: boolean
+        recipient:
+          type: string
+        promptPayId:
+          type: string
+        publicKey:
+          type: string
+        secretKey:
+          type: string
+          writeOnly: true
+        mode:
+          type: string
+          enum:
+            - test
+          description: โครงงานใช้ Test Mode
+      additionalProperties: false
+    PaymentContext:
+      type: object
+      required:
+        - orderId
+        - totalBaht
+        - status
+        - createdAt
+        - ownerId
+      properties:
+        orderId:
+          type: string
+          format: uuid
+        totalBaht:
+          type: string
+          pattern: ^(0|[1-9][0-9]*)\.[0-9]{2}$
+          description: จำนวนเงินบาทมีทศนิยมสองตำแหน่ง เช่น 120.00
+        status:
+          type: string
+          enum:
+            - pending_payment
+            - pending_slip_review
+            - paid
+            - shipped
+            - cancelled
+        createdAt:
+          type: string
+          format: date-time
+        ownerId:
+          type: string
+          format: uuid
+      additionalProperties: false
+    PaymentEvent:
+      type: object
+      required:
+        - eventId
+        - orderId
+        - channel
+        - result
+      properties:
+        eventId:
+          type: string
+        orderId:
+          type: string
+          format: uuid
+        channel:
+          $ref: "#/components/schemas/PaymentMode"
+        result:
+          type: string
+          enum:
+            - verified
+            - manual_review
+            - failed
+        reference:
+          type: string
+      additionalProperties: false
+    IdentityProjection:
+      type: object
+      required:
+        - userId
+        - role
+      properties:
+        userId:
+          type: string
+          format: uuid
+        role:
+          type: string
+          enum:
+            - member
+            - admin
+        newsletter:
+          type: boolean
+      additionalProperties: false
+    NewsletterInput:
+      type: object
+      required:
+        - subject
+        - message
+      properties:
+        subject:
+          type: string
+        message:
+          type: string
+      additionalProperties: false
+    DeliveryLog:
+      type: object
+      required:
+        - id
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum:
+            - sent
+            - failed
+        reason:
+          type: string
+      additionalProperties: false
+  securitySchemes:
+    userBearer:
+      type: http
+      scheme: bearer
+    serviceBearer:
+      type: http
+      scheme: bearer
+      description: ตัวตนบริการจำกัดขอบเขตตาม operation

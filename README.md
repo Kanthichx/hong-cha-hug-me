@@ -45,12 +45,13 @@
 | เอกสาร | ไฟล์ใน repo | ฉบับหรือสถานะ |
 |---|---|---|
 | แบบเสนอโครงงาน | [docs/srs/proposal.pdf](docs/srs/proposal.pdf) | SE02 · 26 ต.ค. 2569 (สำเนาสาธารณะ ตัดภาคผนวกประวัติส่วนตัวออก) |
-| SRS และ RTM | [DOCX](docs/srs/SRS-T12.docx) · [PDF](docs/srs/SRS-T12.pdf) | ฉบับ 1.1 รวมผล CP1 และ RTM · tag `srs-v1.1` |
-| เอกสารออกแบบ | `docs/design/` | ยังไม่มี อยู่ระหว่างออกแบบ UX/UI |
+| SRS และ RTM | [DOCX](docs/srs/SRS-T12.docx) · [PDF](docs/srs/SRS-T12.pdf) · [RTM การออกแบบ](docs/srs/rtm-design.md) | ฉบับ 1.1 รวมผล CP1 · tag `srs-v1.1` |
+| เอกสารออกแบบ | [DOCX](docs/design/SDD-T12.docx) · [PDF](docs/design/SDD-T12.pdf) · [OpenAPI](docs/design/openapi.yaml) | SDD 1.0 · tag `sdd-v1.0` |
 | V&V Profile | [docs/vv/00-vv-profile.md](docs/vv/00-vv-profile.md) | ข้อมูล ณ 30 พ.ย. 2569 |
 | วิเคราะห์กรณีศึกษา (กิจกรรมครั้งที่ 1) | [docs/vv/01-case-analysis.pdf](docs/vv/01-case-analysis.pdf) | ส่งแล้ว |
-| V&V Strategy | `docs/vv/02-vv-strategy.md` | ยังไม่ถึงกำหนด |
-| จุดตรวจ CP1–CP5 | `docs/vv/cp1/` … `docs/vv/cp5/` | ยังไม่ถึงกำหนด |
+| V&V Strategy | [แผนทวนสอบ](docs/vv/02-vv-strategy.md) | แผนจากช่วงวิเคราะห์ความต้องการ |
+| CP1 | [ผลทบทวน SRS](docs/vv/cp1/) | อ้างอิงผลทบทวนและ SRS 1.1 |
+| CP2 | [Master Test Plan](docs/vv/cp2/) | ฉบับ 1.0 พร้อมทะเบียนความเสี่ยงและประมาณการ |
 
 ## 5. การทำงานร่วมกันและการแจ้งข้อบกพร่อง
 
